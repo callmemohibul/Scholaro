@@ -2,6 +2,18 @@
 
 Scholaro is a modern, open-source Learning Management System (LMS) built with FastAPI, React, TypeScript, and TailwindCSS. It provides a flexible, scalable platform for educational institutions and organizations to create, manage, and deliver online courses.
 
+## 📣 Noticeboard
+
+Scholaro is an active, ongoing project. There has been no official release yet, but the first preview version will be released soon. Follow the roadmap and repository updates for timelines and progress.
+
+##Preview Demo
+
+Preview dashboards for the Student and Admin panels. Screens reflect the current development build and may evolve before the first preview release.
+
+![Student Panel Dashboard](docs/images/student-panel-dashboard.png)
+
+![Admin Panel Dashboard](docs/images/admin-panel-dashboard.png)
+
 ## 🚀 Features
 
 - **Dual Interface**: Separate admin and student panels for optimized experiences
