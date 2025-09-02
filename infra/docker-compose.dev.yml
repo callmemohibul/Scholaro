@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: scholaro_postgres_dev
+    environment:
+      POSTGRES_DB: scholaro_dev
+      POSTGRES_USER: scholaro_user
+      POSTGRES_PASSWORD: scholaro_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - scholaro_network
+
+  # Redis for caching and task queue
+  redis:
+    image: redis:7-alpine
+    container_name: scholaro_redis_dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - scholaro_network
+
+  # MinIO for file storage
+  minio:
+    image: minio/minio:latest
+    container_name: scholaro_minio_dev
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - scholaro_network
+
+  # Backend API
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.dev
+    container_name: scholaro_backend_dev
+    environment:
+      - DATABASE_URL=postgresql://scholaro_user:scholaro_password@postgres:5432/scholaro_dev
+      - REDIS_URL=redis://redis:6379
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin123
+      - SECRET_KEY=dev_secret_key_change_in_production
+      - DEBUG=true
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend:/app
+      - /app/__pycache__
+    depends_on:
+      - postgres
+      - redis
+      - minio
+    networks:
+      - scholaro_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Admin Panel Frontend
+  admin-panel:
+    build:
+      context: ../frontend/admin-panel
+      dockerfile: Dockerfile.dev
+    container_name: scholaro_admin_panel_dev
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+      - VITE_APP_ENV=development
+    ports:
+      - "3001:3000"
+    volumes:
+      - ../frontend/admin-panel:/app
+      - /app/node_modules
+    networks:
+      - scholaro_network
+    command: npm run dev
+
+  # Student Panel Frontend
+  student-panel:
+    build:
+      context: ../frontend/student-panel
+      dockerfile: Dockerfile.dev
+    container_name: scholaro_student_panel_dev
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+      - VITE_APP_ENV=development
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../frontend/student-panel:/app
+      - /app/node_modules
+    networks:
+      - scholaro_network
+    command: npm run dev
+
+  # Mailhog for email testing
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: scholaro_mailhog_dev
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - scholaro_network
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+
+
+networks:
+  scholaro_network:
+    driver: bridge

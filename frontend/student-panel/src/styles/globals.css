@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 222.2 84% 4.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 222.2 84% 4.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222.2 84% 4.9%;
+        /* Modern light blue professional color scheme */
+        --primary: 207 90% 54%;
+        /* Sky-500 - clean professional blue */
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 98%;
+        /* Soft neutral background */
+        --secondary-foreground: 222.2 84% 4.9%;
+        --muted: 210 40% 96%;
+        /* Lighter, more neutral */
+        --muted-foreground: 215.4 16.3% 46.9%;
+        --accent: 210 40% 98%;
+        /* Very subtle blue-tinted background */
+        --accent-foreground: 222.2 84% 4.9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 214.3 31.8% 91.4%;
+        /* Softer borders with blue tint */
+        --input: 214.3 31.8% 91.4%;
+        --ring: 207 90% 54%;
+        --radius: 0.75rem;
+        /* Additional modern variables */
+        --success: 142.1 76.2% 36.3%;
+        --success-foreground: 355.7 100% 97.3%;
+        --warning: 32.2 96.9% 54.1%;
+        --warning-foreground: 222.2 84% 4.9%;
+    }
+
+    .dark {
+        --background: 222.2 84% 4.9%;
+        --foreground: 210 40% 98%;
+        --card: 222.2 84% 4.9%;
+        --card-foreground: 210 40% 98%;
+        --popover: 222.2 84% 4.9%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 217.2 91.2% 59.8%;
+        --primary-foreground: 222.2 84% 4.9%;
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 217.2 32.6% 17.5%;
+        --muted-foreground: 215 20.2% 65.1%;
+        --accent: 217.2 32.6% 17.5%;
+        --accent-foreground: 210 40% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
+        --border: 217.2 32.6% 17.5%;
+        --input: 217.2 32.6% 17.5%;
+        --ring: 224.3 76.3% 94.1%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Video player styles */
+.video-player {
+    @apply relative overflow-hidden rounded-lg bg-black;
+}
+
+.video-player video {
+    @apply w-full h-full object-contain;
+}
+
+.video-controls {
+    @apply absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4;
+}
+
+/* Markdown content styles */
+.prose {
+    @apply text-foreground max-w-none;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+    @apply text-foreground font-semibold;
+}
+
+.prose strong {
+    @apply text-foreground font-semibold;
+}
+
+.prose code {
+    @apply bg-muted text-foreground px-1.5 py-0.5 rounded text-sm;
+}
+
+.prose pre {
+    @apply bg-muted text-foreground p-4 rounded-lg overflow-x-auto;
+}
+
+.prose blockquote {
+    @apply border-l-4 border-primary pl-4 italic text-muted-foreground;
+}
+
+.prose a {
+    @apply text-primary hover:text-primary/80 transition-colors;
+}
+
+/* Loading spinner */
+.spinner {
+    @apply animate-spin rounded-full border-2 border-muted-foreground/20 border-t-primary;
+}
+
+/* Progress bar styles */
+.progress-bar {
+    @apply w-full bg-muted rounded-full overflow-hidden;
+}
+
+.progress-fill {
+    @apply h-full bg-primary transition-all duration-300 ease-out;
+}
+
+/* Course card hover effects */
+.course-card {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:shadow-primary/10;
+}
+
+/* Modern card styles */
+.modern-card {
+    @apply bg-card border border-border rounded-xl shadow-sm hover:shadow-md transition-all duration-200;
+}
+
+.modern-card-elevated {
+    @apply bg-card border border-border rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1;
+}
+
+/* Glass effect for modern look */
+.glass-effect {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+}
+
+.glass-effect-dark {
+    @apply bg-gray-900/70 backdrop-blur-md border border-gray-700/20;
+}
+
+/* Discussion post styles */
+.post-content {
+    @apply text-sm leading-6 text-foreground max-w-none;
+}
+
+.post-content p:last-child {
+    @apply mb-0;
+}
+
+/* Skeleton loading styles */
+.skeleton {
+    @apply bg-muted animate-pulse rounded;
+}
+
+/* Accessibility improvements */
+.sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: 0 0% 0%;
+        --primary-foreground: 0 0% 100%;
+        --border: 0 0% 50%;
+    }
+
+    .dark {
+        --primary: 0 0% 100%;
+        --primary-foreground: 0 0% 0%;
+        --border: 0 0% 50%;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

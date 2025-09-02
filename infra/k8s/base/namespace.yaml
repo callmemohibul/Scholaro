@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scholaro
+  labels:
+    name: scholaro
+    app.kubernetes.io/name: scholaro
