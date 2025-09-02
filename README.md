@@ -6,7 +6,7 @@ Scholaro is a modern, open-source Learning Management System (LMS) built with Fa
 
 Scholaro is an active, ongoing project. There has been no official release yet, but the first preview version will be released soon. Follow the roadmap and repository updates for timelines and progress.
 
-##Preview Demo
+## Preview Demo
 
 Preview dashboards for the Student and Admin panels. Screens reflect the current development build and may evolve before the first preview release.
 
